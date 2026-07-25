@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · Investment Tracker{% endblock %}
+
+{% block navbar %}{% include "partials/navbar.html" %}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 520px; margin: 0 auto;">
+    <h1 style="margin-top: 0;">{{ title }}</h1>
+
+    {% if let Some(error) = error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ action }}">
+        <label for="name">Nome do ativo</label>
+        <input type="text" id="name" name="name" value="{{ name }}" placeholder="Ex: Ações XPTO" required>
+
+        <label for="ticker">Ticker / código</label>
+        <input type="text" id="ticker" name="ticker" value="{{ ticker }}" placeholder="Ex: XPTO11" required>
+
+        <label for="asset_type">Tipo</label>
+        <select id="asset_type" name="asset_type" required>
+            <option value="" {% if asset_type == "" %}selected{% endif %}>Selecione...</option>
+            <option value="Ação" {% if asset_type == "Ação" %}selected{% endif %}>Ação</option>
+            <option value="FII" {% if asset_type == "FII" %}selected{% endif %}>Fundo Imobiliário</option>
+            <option value="Renda Fixa" {% if asset_type == "Renda Fixa" %}selected{% endif %}>Renda Fixa</option>
+            <option value="Criptomoeda" {% if asset_type == "Criptomoeda" %}selected{% endif %}>Criptomoeda</option>
+            <option value="ETF" {% if asset_type == "ETF" %}selected{% endif %}>ETF</option>
+            <option value="Outro" {% if asset_type == "Outro" %}selected{% endif %}>Outro</option>
+        </select>
+
+        <label for="quantity">Quantidade</label>
+        <input type="text" id="quantity" name="quantity" value="{{ quantity }}" placeholder="Ex: 10" required>
+
+        <label for="purchase_price">Preço de compra (unitário)</label>
+        <input type="text" id="purchase_price" name="purchase_price" value="{{ purchase_price }}" placeholder="Ex: 25.50" required>
+
+        <label for="current_price">Preço atual (unitário)</label>
+        <input type="text" id="current_price" name="current_price" value="{{ current_price }}" placeholder="Ex: 28.10" required>
+
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="submit">{% if is_edit %}Salvar alterações{% else %}Cadastrar ativo{% endif %}</button>
+            <a class="btn btn-secondary" href="/dashboard">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

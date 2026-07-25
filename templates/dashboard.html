@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · Investment Tracker{% endblock %}
+
+{% block navbar %}{% include "partials/navbar.html" %}{% endblock %}
+
+{% block content %}
+<h1>Olá, {{ user_name }} 👋</h1>
+<p class="muted">Aqui está o resumo da sua carteira de investimentos.</p>
+
+<div class="summary-grid">
+    <div class="card">
+        <h2>Valor total da carteira</h2>
+        <p>R$ {{ total_value }}</p>
+    </div>
+    <div class="card">
+        <h2>Total investido</h2>
+        <p>R$ {{ total_invested }}</p>
+    </div>
+    <div class="card">
+        <h2>Resultado</h2>
+        <p class="{% if is_profit_positive %}positive{% else %}negative{% endif %}">
+            R$ {{ total_profit }}
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="actions-row">
+        <h2 style="margin: 0; font-size: 1.1rem;">Meus ativos</h2>
+        <a class="btn" href="/assets/new">+ Novo ativo</a>
+    </div>
+
+    {% if has_assets %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Ticker</th>
+                <th>Tipo</th>
+                <th>Qtd.</th>
+                <th>Preço atual</th>
+                <th>Valor atual</th>
+                <th>Resultado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+            <tr>
+                <td>{{ asset.name }}</td>
+                <td>{{ asset.ticker }}</td>
+                <td>{{ asset.asset_type }}</td>
+                <td>{{ asset.quantity }}</td>
+                <td>R$ {{ asset.current_price }}</td>
+                <td>R$ {{ asset.current_value }}</td>
+                <td class="{% if asset.is_profit_positive %}positive{% else %}negative{% endif %}">
+                    R$ {{ asset.profit }} ({{ asset.profit_percentage }}%)
+                </td>
+                <td>
+                    <div class="row-actions">
+                        <a href="/assets/{{ asset.id }}/edit">Editar</a>
+                        <form class="inline" method="post" action="/assets/{{ asset.id }}/delete"
+                              onsubmit="return confirm('Tem certeza que deseja excluir este ativo?');">
+                            <button type="submit" class="btn-danger">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="muted" style="margin-top: 1rem;">
+        Você ainda não cadastrou nenhum ativo. <a href="/assets/new">Cadastre o primeiro</a>.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

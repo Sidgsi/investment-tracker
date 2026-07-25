@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar · Investment Tracker{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h1>Entrar</h1>
+    <p class="muted">Acompanhe seus investimentos em um só lugar.</p>
+
+    {% if let Some(error) = error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ email }}" required>
+
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" required minlength="6">
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="muted" style="margin-top: 1.5rem;">
+        Ainda não tem conta? <a href="/register">Cadastre-se</a>
+    </p>
+</div>
+{% endblock %}
